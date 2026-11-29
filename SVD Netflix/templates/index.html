@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetStream AI | Movie Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">NETSTREAM <span>AI</span></div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Personalized Movie Recommendations</h1>
+            <p>Powered by Singular Value Decomposition (SVD) Matrix Factorization</p>
+
+            <form id="recommend-form" class="search-box">
+                <div class="input-group">
+                    <label for="user_id">User ID</label>
+                    <input type="number" id="user_id" name="user_id" required placeholder="e.g. 1488844">
+                </div>
+
+                <div class="input-group">
+                    <label for="num_recs">Top Picks</label>
+                    <input type="number" id="num_recs" name="num_recs" value="12" min="1" max="50" required>
+                </div>
+
+                <button type="submit" id="submit-btn">Discover Movies</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="loader" class="loader hidden"></div>
+        <div id="error-msg" class="error-msg hidden"></div>
+
+        <section id="results-section" class="hidden">
+            <h2 id="results-title">Top Recommendations</h2>
+            <div id="movie-grid" class="movie-grid"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
