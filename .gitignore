@@ -162,7 +162,7 @@ venv.bak/
 # Custom project ignores
 DATA/
 *.pkl
-*.png
+
 
 # Conda environments
 conda-meta/
